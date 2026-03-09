@@ -1,0 +1,100 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 300
+      min-spare: 20
+    accept-count: 1000
+
+spring:
+  application:
+    name: news-daily
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/news_daily}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 40
+      minimum-idle: 10
+      connection-timeout: 2000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+
+  mail:
+    host: ${SPRING_MAIL_HOST:${MAIL_HOST:smtp.gmail.com}}
+    port: ${SPRING_MAIL_PORT:${MAIL_PORT:587}}
+    username: ${SPRING_MAIL_USERNAME:${MAIL_USERNAME:}}
+    password: ${SPRING_MAIL_PASSWORD:${MAIL_PASSWORD:}}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  security:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+    login-rate-limit:
+      max-attempts: ${LOGIN_RATE_LIMIT_MAX_ATTEMPTS:60}
+      window-seconds: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:60}
+  crawler:
+    vnexpress:
+      enabled: ${VNEXPRESS_CRAWLER_ENABLED:true}
+      limit: ${VNEXPRESS_CRAWLER_LIMIT:10}
+      cron: ${VNEXPRESS_CRAWLER_CRON:0 */5 * * * *}
+      zone: ${VNEXPRESS_CRAWLER_ZONE:Asia/Bangkok}
+      author-email: ${VNEXPRESS_CRAWLER_AUTHOR_EMAIL:hung06@gmail.com}
+      author-name: ${VNEXPRESS_CRAWLER_AUTHOR_NAME:System Crawler}
+  auth:
+    password-reset:
+      code-expiration-minutes: ${PASSWORD_RESET_CODE_EXP_MINUTES:10}
+      token-expiration-minutes: ${PASSWORD_RESET_TOKEN_EXP_MINUTES:15}
+      max-code-attempts: ${PASSWORD_RESET_MAX_CODE_ATTEMPTS:5}
+      resend-cooldown-seconds: ${PASSWORD_RESET_RESEND_COOLDOWN_SECONDS:60}
+      mail-subject: ${PASSWORD_RESET_MAIL_SUBJECT:[News Daily] Verification code}
+  seed:
+    default-admin:
+      enabled: ${DEFAULT_ADMIN_ENABLED:false}
+      email: ${DEFAULT_ADMIN_EMAIL:}
+      password: ${DEFAULT_ADMIN_PASSWORD:}
+      full-name: ${DEFAULT_ADMIN_FULL_NAME:System Admin}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

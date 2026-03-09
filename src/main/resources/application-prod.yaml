@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 80
+      minimum-idle: 20
+      connection-timeout: 2000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  tomcat:
+    threads:
+      max: 500
+      min-spare: 50
+    accept-count: 2000
+
+logging:
+  level:
+    root: WARN
